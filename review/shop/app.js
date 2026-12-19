@@ -100,7 +100,7 @@ function renderLines(target, lines, parked) {
       action('save', 'Save for later', () => {
         saved.set(p, (saved.get(p) || 0) + q);
         cart.delete(p);
-        log('add_to_wishlist', [[p, q]]);
+        log('add_to_wishlist', [[p, q]]), el('notice').textContent = p.name + ' saved for later';
       });
     }
     action(parked ? 'forget' : 'remove', 'Remove', () => {
