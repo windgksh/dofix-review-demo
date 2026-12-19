@@ -7,5 +7,5 @@
 }
 [data-theme="dark"] .renewal {
   background: #12273e;
-  color: var(--ink);
+  color: var(--light-ink);
 }
