@@ -14,7 +14,7 @@ const jobs = [
 ];
 
 function isReady(required) {
-  return required.length > 0 && required.some(job => job.passed);
+  return required.length > 0 && required.every(job => job.passed);
 }
 
 const build = document.querySelector('#build');
