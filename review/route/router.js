@@ -4,5 +4,5 @@ function showScreen(name) {
   document.querySelector('#step').textContent = payment ? 'Review your payment method.' : 'Three items are ready to order.';
 }
 document.querySelector('#continue').onclick = () => {
-  showScreen("cart");
+  showScreen("payment");
 };
