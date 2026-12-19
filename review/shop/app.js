@@ -82,7 +82,7 @@ function renderLines(target, lines, parked) {
       b.onclick = () => {
         fn();
         update();
-        (el(b.id) || el('cart')).focus({preventScroll: true});
+        (el(b.id)?.disabled ? el('plus-' + p.id) : el(b.id) || el('cart')).focus({preventScroll: true});
       };
       row.append(b);
       return b;
