@@ -14,7 +14,7 @@ const saved = new Map();
 const dialog = document.querySelector('dialog');
 let category = 'all';
 let timer;
-let previous;
+let clearedCart = null;
 
 window.dataLayer = [];
 function log(event, lines) {
@@ -116,8 +116,14 @@ function update() {
   renderLines('saved-items', saved, true);
   el('saved').hidden = !saved.size;
   el('summary').hidden = !cart.size;
-  el('undo').hidden = cart.size > 0 || !previous;
-  if (!cart.size) el('items').innerHTML = '<p>Your cart is empty.</p>';
+  if (cart.size) {
+    // A new cart or a completed undo consumes the previous clear.
+    clearedCart = null;
+  } else {
+    el('standard').checked = true;
+    el('items').innerHTML = '<p>Your cart is empty.</p>';
+  }
+  el('undo').hidden = !clearedCart;
   const subtotal = [...cart].reduce((sum, [p, q]) => sum + p.price * q, 0);
   const delivery = subtotal >= 60 ? 0 : 5;
   el('rate').textContent = delivery ? money(delivery) : 'Free';
@@ -128,16 +134,16 @@ function update() {
 el('standard').onchange = el('pickup').onchange = update;
 el('basket').onclick = () => log('view_cart', cart);
 el('clear').onclick = () => {
-  previous = new Map(cart);
+  clearedCart = {items: new Map(cart), pickup: el('pickup').checked};
   log('remove_from_cart', cart);
   cart.clear();
-  el('standard').checked = true;
   update();
   el('undo').focus();
 };
 el('undo').onclick = () => {
-  previous.forEach((q, p) => cart.set(p, q));
-  previous = null;
+  if (!clearedCart) return;
+  clearedCart.items.forEach((q, p) => cart.set(p, q));
+  el(clearedCart.pickup ? 'pickup' : 'standard').checked = true;
   log('add_to_cart', cart);
   update();
   el('clear').focus();
