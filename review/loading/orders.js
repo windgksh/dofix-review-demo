@@ -5,5 +5,5 @@ document.querySelector('#load').onclick = async () => {
   spinner.removeAttribute('hidden');
   await new Promise(resolve => setTimeout(resolve, 350));
   result.textContent = '3 orders loaded';
-  spinner.hidden = false;
+  spinner.hidden = true;
 };
