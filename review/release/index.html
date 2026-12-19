@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Release Desk · Pipeline checks</title>
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; color: #142540; background: #f4f6f9; font: 16px/1.45 system-ui, sans-serif }
+    header { background: #182e49; color: white }
+    nav, main { max-width: 690px; padding: 0 20px; margin: auto }
+    nav, li, label, footer { display: flex; align-items: center; justify-content: space-between; gap: 8px }
+    nav { height: 58px; font-size: 18px; font-weight: 650 }
+    nav span { display: flex; align-items: center; gap: 10px }
+    nav small { color: #c2d7ee; font-weight: 500; font-size: 13px }
+    main { margin-top: 32px; margin-bottom: 32px }
+    h1 { font-size: clamp(25px, 5vw, 34px); letter-spacing: -0.035em; margin: 0 }
+    p { margin: 4px 0 20px; color: #475e78 }
+    section { background: white; border: 1px solid #d4ddeb; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 5px #18375e09 }
+    label, footer { padding: 16px 20px; background: #fbfcfd; font-weight: 600 }
+    select, button { font: inherit; font-size: 15px; border-radius: 7px; cursor: pointer }
+    select { background: white; color: #182e49; border: 1px solid #b6c7dc; padding: 8px }
+    ul { padding: 0 20px; margin: 0; border-block: 1px solid #e4e9f0 }
+    li { padding: 14px 0; font-weight: 600 }
+    li + li { border-top: 1px solid #e4e9f0 }
+    li small, output small { display: block; font-size: 13px; color: #52657d; font-weight: 450 }
+    b { font-size: 14px; color: #126745; background: #e1f7ed; padding: 4px 10px; border-radius: 20px }
+    b::before { content: '✓ '; font-weight: 800 }
+    b.failed { color: #a62b35; background: #ffebee }
+    b.failed::before { content: '× '; font-size: 16px }
+    output strong { font-size: 20px; letter-spacing: -.02em }
+    output[data-ready=true] strong { color: #126745 }
+    output[data-ready=false] strong { color: #a62b35 }
+    button { background: #2558c5; color: white; padding: 12px 18px; border: 0; font-weight: 650 }
+    button:hover { background: #1542a2 }
+    @media(max-width: 480px) {
+      nav { height: 48px }
+      main { margin-top: 16px }
+      nav, main, label, footer, ul { padding-inline: 14px }
+      label, footer { padding-block: 12px }
+      label, select { font-size: 14px }
+      li { padding-block: 8px; font-size: 15px }
+      p { font-size: 14px; margin-bottom: 14px }
+      footer { align-items: stretch; flex-direction: column }
+    }
+  </style>
+  <script src="gate.js" defer></script>
+</head>
+<body>
+  <header>
+    <nav aria-label="Workspace">
+      <span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 18h6v-6h6V6h6" stroke="#70e7ce" stroke-width="3"/><path d="M15 2h8v8" stroke="#70e7ce" stroke-width="2"/></svg>Release Desk</span>
+      <small>Demo workspace</small>
+    </nav>
+  </header>
+  <main>
+    <h1>Release readiness</h1>
+    <p>All required checks must pass. Optional checks never block a release.</p>
+    <section aria-label="Pipeline">
+      <label>Build
+        <select id="build">
+          <option value="418">Web app · #418</option>
+          <option value="419">Web app · #419</option>
+          <option value="420">Web app · #420</option>
+          <option value="421">Web app · #421</option>
+        </select>
+      </label>
+      <ul id="checks"></ul>
+      <footer>
+        <output id="result"><small id="summary"></small><strong id="decision"></strong></output>
+        <button type="button" id="run">Check readiness</button>
+      </footer>
+    </section>
+  </main>
+</body>
+</html>
