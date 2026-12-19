@@ -64,7 +64,7 @@ legend{font-weight:bold;padding:0 10px 0 0}
 label,#summary p,.line h3,#receipt p{display:flex;align-items:center;justify-content:space-between;gap:8px;font-variant-numeric:tabular-nums}
 label{cursor:pointer;min-height:36px}
 label span{margin-left:auto}
-input{accent-color:var(--ink);width:18px;height:18px;margin:0}
+input{accent-color:var(--ink);width:24px;height:24px;margin:0}
 .total{font-size:19px;font-weight:bold}
 .back,#undo{margin-top:14px}
 #clear{margin-top:10px;color:#85503e}
