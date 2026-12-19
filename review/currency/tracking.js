@@ -3,6 +3,6 @@ function track(events) {
   events.push({
     event: "purchase",
     currency: "USD",
-    value: totalCents,
+    value: totalCents / 100,
   });
 }
