@@ -98,7 +98,7 @@ function renderLines(target, lines, parked) {
         log('add_to_cart', [[p, 1]]);
       });
       action('save', 'Save for later', () => {
-        saved.set(p, 1);
+        saved.set(p, (saved.get(p) || 0) + q);
         cart.delete(p);
         log('add_to_wishlist', [[p, q]]);
       });
