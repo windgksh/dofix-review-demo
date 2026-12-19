@@ -13,8 +13,17 @@ const cart = new Map();
 const saved = new Map();
 const dialog = document.querySelector('dialog');
 let category = 'all';
-let timer;
+let noticeTimer;
 let clearedCart = null;
+
+function setNotice(message = '') {
+  clearTimeout(noticeTimer);
+  const notice = el('notice');
+  notice.textContent = message;
+  if (message) {
+    noticeTimer = setTimeout(() => { notice.textContent = ''; }, 2200);
+  }
+}
 
 window.dataLayer = [];
 function log(event, lines) {
@@ -41,9 +50,7 @@ function catalog() {
       cart.set(p, (cart.get(p) || 0) + 1);
       log('add_to_cart', [[p, 1]]);
       update();
-      el('notice').textContent = p.name + ' added to cart';
-      clearTimeout(timer);
-      timer = setTimeout(() => el('notice').textContent = '', 2200);
+      setNotice(p.name + ' added to cart');
     };
   });
   log('view_item_list', list.map(p => [p, 1]));
@@ -86,6 +93,7 @@ function renderLines(target, lines, parked) {
         cart.set(p, (cart.get(p) || 0) + q);
         saved.delete(p);
         log('add_to_cart', [[p, q]]);
+        setNotice();
       });
     } else {
       action('minus', '−', () => {
@@ -101,11 +109,13 @@ function renderLines(target, lines, parked) {
         saved.set(p, (saved.get(p) || 0) + q);
         cart.delete(p);
         log('add_to_wishlist', [[p, q]]);
+        setNotice(p.name + ' saved for later');
       });
     }
     action(parked ? 'forget' : 'remove', 'Remove', () => {
       lines.delete(p);
       if (!parked) log('remove_from_cart', [[p, q]]);
+      setNotice();
     });
   }
 }
@@ -137,6 +147,7 @@ el('clear').onclick = () => {
   clearedCart = {items: new Map(cart), pickup: el('pickup').checked};
   log('remove_from_cart', cart);
   cart.clear();
+  setNotice();
   update();
   el('undo').focus();
 };
