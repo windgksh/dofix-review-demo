@@ -146,7 +146,7 @@ el('review').onclick = () => {
   log('begin_checkout', cart);
   const lines = [...cart].map(([p, q]) => `<p>${p.name} × ${q}<span>${money(p.price * q)}</span></p>`);
   el('receipt').innerHTML = lines.join('') + `
-    <p>${el('pickup').checked ? 'Store pickup' : 'Standard delivery'} <span>${el('rate').textContent}</span></p>
+    <p>${el('pickup').checked ? 'Store pickup' : 'Standard delivery'} <span>${el('pickup').checked ? 'Free' : el('rate').textContent}</span></p>
     <p class="total">Total <span>${el('total').textContent}</span></p>`;
   dialog.showModal();
 };
