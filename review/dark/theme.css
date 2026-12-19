@@ -1,0 +1,11 @@
+:root { --light-ink: #f1f5f9; }
+.renewal {
+  background: #ffffff;
+  color: #132a3f;
+  padding: 12px;
+  border-radius: 9px;
+}
+[data-theme="dark"] .renewal {
+  background: #12273e;
+  color: var(--ink);
+}

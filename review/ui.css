@@ -1,0 +1,31 @@
+:root{color-scheme:light;--ink:#132a3f;--muted:#526477;--tint:#eff6ff;--accent:#164ed4;--line:#d7e1ef;--page:#f0f4fa;--paper:white;font:16px/1.45 system-ui,sans-serif;color:var(--ink);background:var(--page)}
+*{box-sizing:border-box}
+body{margin:0}
+header,footer,main{width:min(840px,calc(100% - 32px));margin:auto}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{padding:25px 0;border-bottom:1px solid var(--line)}
+.logo{font-size:18px;letter-spacing:-.04em;font-weight:780;display:inline-flex;align-items:center;gap:9px}
+.logo:before{content:'D';font:bold 17px/30px system-ui;text-align:center;color:white;background:#1d58d8;width:30px;border-radius:9px}
+small,.meta,.tag{font-size:13px;color:var(--muted)}
+.tag{display:inline-flex;align-items:center;gap:8px;font-weight:650}
+.tag:before{content:'';height:7px;width:7px;background:#e98332;border-radius:50%}
+main{padding:clamp(22px,6vh,68px) 0}
+h1,h2,p{margin:0}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.12;letter-spacing:-.04em;margin:7px 0 12px}
+h2{font-size:20px;letter-spacing:-.03em}
+.kicker{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);font-weight:750}
+p{max-width:64ch;color:var(--muted);margin:6px 0 16px}
+.card{padding:clamp(16px,3.6vw,30px);margin:24px 0 12px;background:var(--paper);border-radius:18px;box-shadow:0 9px 28px #0b214208;border:1px solid var(--line);max-width:680px}
+.card>*+*{margin-top:14px}
+hr{border:none;border-top:1px solid var(--line);margin:18px 0}
+strong{font-variant-numeric:tabular-nums}
+.money{font-size:30px;letter-spacing:-.04em}
+a{color:var(--accent);font-weight:680;text-underline-offset:4px}
+button,.cta{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;border:0;background:var(--accent);color:white;font:inherit;font-weight:650;font-size:15px;min-height:44px;padding:11px 18px;border-radius:10px;text-decoration:none}
+button:disabled{opacity:.65}
+:focus-visible{outline:3px solid #246cff;outline-offset:4px}
+input{border:1px solid #91a4ba;padding:12px;border-radius:9px;display:block;font:inherit;width:100%;margin:7px 0}
+label{font-weight:600;cursor:pointer}
+.output,pre{display:block;font:14px/1.65 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--tint);padding:14px;border-radius:10px;margin:14px 0 0}
+footer{padding:24px 0 32px;border-top:1px solid var(--line);font-size:14px}
+@media(max-width:500px){header{padding:14px 0}.logo{font-size:16px}.tag{font-size:12px}main{padding:26px 0}.card{margin-top:16px}}

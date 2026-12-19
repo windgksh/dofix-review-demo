@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Stuck loading state · DoFix</title>
+<link rel="stylesheet" href="../ui.css">
+<script defer src="orders.js"></script>
+</head>
+<body>
+<header><span class="logo">DoFix for Jira</span><span class="tag">Review sample</span></header>
+<main>
+<div class="kicker">Async state</div>
+<h1>Stuck loading state</h1>
+<p>Refresh the order list and check the loading indicator.</p>
+<section class="card"><h2>Orders</h2>
+<button type="button" id="load">Load orders</button>
+<div id="spinner" role="status" hidden>Loading orders…</div><div id="result"></div></section>
+</main>
+<footer><a href="/review/lab/#loading">Compare both versions ↗</a><small>Isolated demo</small></footer>
+</body>
+</html>
