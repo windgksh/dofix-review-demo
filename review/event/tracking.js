@@ -1,6 +1,6 @@
 function track(events) {
   events.push({
-    event: "addToCart",
+    event: "add_to_cart",
     item_id: "notebook-01",
   });
 }
