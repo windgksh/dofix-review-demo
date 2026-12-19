@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Desk essentials · Folio Supply</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+<header>
+  <strong class="brand">Folio Supply</strong>
+  <a href="#cart" id="basket">Cart <span id="count">0</span></a>
+</header>
+<main>
+  <section aria-labelledby="collection">
+    <p class="kicker">The stationery collection</p>
+    <h1 id="collection">Desk essentials</h1>
+    <div class="toolbar">
+      <div id="filters" role="group" aria-label="Category">
+        <button id="all" aria-pressed="true">All</button>
+        <button id="paper" aria-pressed="false">Paper</button>
+        <button id="writing" aria-pressed="false">Writing</button>
+      </div>
+      <select id="sort" aria-label="Sort products">
+        <option value="original">Featured</option>
+        <option value="asc">Price low to high</option>
+        <option value="desc">Price high to low</option>
+      </select>
+    </div>
+    <div id="products"></div>
+  </section>
+  <aside id="cart" tabindex="-1" aria-labelledby="cart-title">
+    <h2 id="cart-title">Your cart</h2>
+    <p class="shipping">Free delivery on orders of $60 or more.</p>
+    <div id="items"></div>
+    <div id="summary" hidden>
+      <fieldset>
+        <legend>Delivery</legend>
+        <label><input type="radio" name="shipping" id="standard" checked> Standard <span id="rate"></span></label>
+        <label><input type="radio" name="shipping" id="pickup"> Store pickup <span>Free</span></label>
+      </fieldset>
+      <p>Subtotal <span id="subtotal"></span></p>
+      <p class="total">Total <span id="total"></span></p>
+      <button class="primary" id="review">Review order</button>
+      <button id="clear">Clear cart</button>
+    </div>
+    <button id="undo" class="primary" hidden>Undo clear</button>
+    <section id="saved" hidden>
+      <h3>Saved for later</h3>
+      <div id="saved-items"></div>
+    </section>
+    <a class="back" id="browse" href="#collection">Keep shopping ↑</a>
+  </aside>
+</main>
+<div id="notice" role="status"></div>
+<footer>Folio Supply · Preview only. No payments or orders.</footer>
+<dialog aria-labelledby="order-title">
+  <h2 id="order-title">Order preview</h2>
+  <div id="receipt"></div>
+  <p>No payment or order will be made.</p>
+  <button class="primary" id="close">Back to cart</button>
+</dialog>
+</body>
+</html>
