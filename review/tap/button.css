@@ -1,6 +1,6 @@
 /* The touch design token for small controls is 48px. Keep the glyph size. */
 #dismiss {
-  --tap-size: 20px;
+  --tap-size: 48px;
   min-height: 0;
   width: var(--tap-size);
   height: var(--tap-size);
