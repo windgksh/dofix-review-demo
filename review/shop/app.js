@@ -131,7 +131,6 @@ el('clear').onclick = () => {
   previous = new Map(cart);
   log('remove_from_cart', cart);
   cart.clear();
-  el('standard').checked = true;
   update();
   el('undo').focus();
 };
