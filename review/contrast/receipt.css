@@ -1,6 +1,6 @@
 :root { --receipt-ink: #334155; }
 .due {
   background: #ffffff;
-  color: #a0aec0;
+  color: #334155;
   font-size: 16px;
 }
