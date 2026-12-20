@@ -89,6 +89,16 @@
   const list = document.querySelector('[data-reading-list]');
   if (!list) return;
   const status = document.querySelector('[data-reading-list-status]');
+  let removeEnterHeld = false;
+  list.addEventListener('keydown',event=>{
+    if (event.key !== 'Enter') return;
+    if (event.repeat && removeEnterHeld) {
+      event.preventDefault();
+      return;
+    }
+    if (!event.repeat && event.target instanceof HTMLButtonElement && event.target.classList.contains('secondary-button')) removeEnterHeld = true;
+  },true);
+  addEventListener('keyup',event=>{ if (event.key==='Enter') removeEnterHeld = false; });
   const redraw = message => {
     let items;
     try { items = load(); } catch {
