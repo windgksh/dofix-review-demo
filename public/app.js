@@ -92,6 +92,7 @@ $('#sample').onclick=async()=>{
  notes.value='Milo is a rescue terrier who loves running and ear scratches. Our shelter needs help paying for his food and a safe bed while he waits for adoption.'
  notes.oninput()
  preview({...sample})
+ $('#sample').focus()
 }
 async function authorize(){
  const session=await fetch('/session',{cache:'no-store'})
