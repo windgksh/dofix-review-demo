@@ -88,10 +88,12 @@ async function selectPhoto(file){
  finally{lock(false);$('#file').value=''}
 }
 $('#sample').onclick=async()=>{
+ const restoreFocus=document.activeElement===$('#sample')
  examplePhoto=await selectPhoto(await (await fetch('meadow.webp')).blob())
  notes.value='Milo is a rescue terrier who loves running and ear scratches. Our shelter needs help paying for his food and a safe bed while he waits for adoption.'
  notes.oninput()
  preview({...sample})
+ if(restoreFocus&&document.activeElement===document.body)$('#sample').focus()
 }
 async function authorize(){
  const session=await fetch('/session',{cache:'no-store'})
