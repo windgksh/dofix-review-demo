@@ -89,6 +89,9 @@
   const list = document.querySelector('[data-reading-list]');
   if (!list) return;
   const status = document.querySelector('[data-reading-list-status]');
+  addEventListener('keydown',event=>{
+    if (event.key==='Enter' && event.repeat) event.preventDefault();
+  });
   const redraw = message => {
     let items;
     try { items = load(); } catch {
