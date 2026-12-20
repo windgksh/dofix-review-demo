@@ -109,7 +109,25 @@
       remove.className = 'secondary-button';
       remove.textContent = 'Remove';
       remove.setAttribute('aria-label','Remove '+item.title);
-      remove.addEventListener('click',()=>{
+      remove.addEventListener('keydown',event=>{
+        const key = event.key;
+        if ((key==='Enter' || key===' ') && !event.repeat && !list.dataset.removeKey) {
+          list.dataset.removeKey = key;
+          const release = released=>{
+            if (released.key===key) {
+              delete list.dataset.removeKey;
+              delete list.dataset.removeConsumed;
+              removeEventListener('keyup',release);
+            }
+          };
+          addEventListener('keyup',release);
+        }
+      });
+      remove.addEventListener('click',event=>{
+        if (event.detail===0 && list.dataset.removeKey) {
+          if (list.dataset.removeConsumed) return;
+          list.dataset.removeConsumed = 'true';
+        }
         try {
           save(load().filter(entry=>entry.path!==item.path));
           redraw(items.length===1 ? 'Removed. Your reading list is empty.' : 'Removed from your reading list.');
