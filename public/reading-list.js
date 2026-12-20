@@ -109,6 +109,9 @@
       remove.className = 'secondary-button';
       remove.textContent = 'Remove';
       remove.setAttribute('aria-label','Remove '+item.title);
+      remove.addEventListener('keydown',event=>{
+        if (event.key==='Enter' && event.repeat) event.preventDefault();
+      });
       remove.addEventListener('click',()=>{
         try {
           save(load().filter(entry=>entry.path!==item.path));
