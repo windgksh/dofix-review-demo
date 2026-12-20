@@ -89,6 +89,23 @@
   const list = document.querySelector('[data-reading-list]');
   if (!list) return;
   const status = document.querySelector('[data-reading-list-status]');
+  let removeEnterHeld = false;
+  let removeEnterUsed = false;
+  addEventListener('keydown',event=>{
+    if (event.key==='Enter' && !event.repeat && event.target instanceof Element && list.contains(event.target) && event.target.matches('button.secondary-button')) {
+      removeEnterHeld = true;
+      removeEnterUsed = false;
+    }
+  });
+  addEventListener('keyup',event=>{ if (event.key==='Enter') removeEnterHeld = false; });
+  list.addEventListener('click',event=>{
+    if (!removeEnterHeld || event.detail || !(event.target instanceof Element) || !event.target.matches('button.secondary-button')) return;
+    if (removeEnterUsed) {
+      event.stopImmediatePropagation();
+      return;
+    }
+    removeEnterUsed = true;
+  },true);
   const redraw = message => {
     let items;
     try { items = load(); } catch {
