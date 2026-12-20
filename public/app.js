@@ -87,11 +87,13 @@ async function selectPhoto(file){
  }catch{$('#error').textContent='Choose a valid JPG, PNG or WebP up to 10 MB.'}
  finally{lock(false);$('#file').value=''}
 }
-$('#sample').onclick=async()=>{
+$('#sample').onclick=async e=>{
+ const trigger=document.activeElement===e.currentTarget?e.currentTarget:null
  examplePhoto=await selectPhoto(await (await fetch('meadow.webp')).blob())
  notes.value='Milo is a rescue terrier who loves running and ear scratches. Our shelter needs help paying for his food and a safe bed while he waits for adoption.'
  notes.oninput()
  preview({...sample})
+ if(trigger&&document.activeElement===document.body)trigger.focus()
 }
 async function authorize(){
  const session=await fetch('/session',{cache:'no-store'})
