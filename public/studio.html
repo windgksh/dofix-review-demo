@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ibouPet — AI Campaign Studio</title>
+<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="pet-review.css?v=1">
+<link rel="icon" href="data:,">
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="paw" viewBox="0 0 40 40"><g fill="currentColor" stroke="none"><ellipse cx="6" cy="17" rx="4.3" ry="6" transform="rotate(-26 6 17)"/><ellipse cx="15" cy="9" rx="4.5" ry="6.5" transform="rotate(-10 15 9)"/><ellipse cx="26" cy="9" rx="4.5" ry="6.5" transform="rotate(12 26 9)"/><ellipse cx="34" cy="17" rx="4.3" ry="6" transform="rotate(26 34 17)"/><path d="M20 17C14 17 4 28 7 34S16 35 20 35 30 40 33 34 26 17 20 17"/></g></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21 4 13C-3 5 7 0 12 7 17 0 27 5 20 13Z"/></symbol>
+<symbol id="spark" viewBox="0 0 24 24"><path d="M10 4Q11 12 19 13Q11 14 10 22Q9 14 1 13Q9 12 10 4ZM19 1V8M15.5 4.5H22.5"/></symbol>
+<symbol id="pic" viewBox="0 0 24 24"><path d="M13 3H6Q3 3 3 6V18Q3 21 6 21H18Q21 21 21 18V11M3 17L8 12Q9 11 10 12L15 17M14 16L16 14Q17 13 18 14L21 17M19 2V9M15.5 5.5H22.5"/><circle cx="9" cy="8" r="1.2"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4V9M15 4H20V9M4 15V20H9M15 20H20V15"/></symbol>
+</svg>
+<a class="skip" href="#workspace">Skip to content</a>
+<header><div class="wrap row">
+<a class="brand" href="/"><svg><use href="#paw"/></svg>ibouPet</a>
+<nav><a id="browse" href="/#discover">Meet the pets</a><button id="how"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3v.1"/></svg>How it works</button>
+<button id="drafts"><svg viewBox="0 0 24 24"><path d="M3 6Q3 4 5 4H10L13 7H19Q21 7 21 9V18Q21 20 19 20H5Q3 20 3 18Z"/></svg>My drafts</button></nav>
+</div></header>
+<main class="wrap" id="workspace" tabindex="-1">
+<section>
+<div class="label"><svg><use href="#spark"/></svg> AI Campaign Studio</div>
+<h1>One photo.<br>One more <em>chance.<svg viewBox="0 0 220 17"><path d="M3 14Q74 -2 216 6Q120 6 45 15" fill="currentColor" stroke-width="4"/></svg></em></h1>
+<p class="intro">Turn a photo and a few notes into a care plan. Preview the campaign for free or add an AI story and video.</p>
+<form id="studio">
+<div class="row"><label for="file">Pet photo</label><button type="button" id="sample">Try an example ↗</button></div>
+<input id="file" hidden type="file" accept="image/png,image/jpeg,image/webp">
+<button id="drop" type="button"><span class="icon"><svg><use href="#pic"/></svg></span><span><strong>Drop a photo or <u>browse</u></strong><small>JPG, PNG or WebP · Up to 10 MB</small></span></button>
+<button type="button" id="review-models" aria-haspopup="dialog" hidden>Review photos &amp; adoption outlook ↗</button>
+<div class="row"><label for="notes">Tell us about your pet</label><small id="count">0 / 600</small></div>
+<textarea id="notes" maxlength="600" required placeholder="Describe the pet and the care they need. For a free plan, write in English."></textarea>
+<div id="suggest" hidden aria-live="polite"></div>
+<button type="button" id="free">Build a free care plan <span aria-hidden="true">→</span></button>
+<small id="notice">No key needed. Your free preview stays in this tab.</small>
+<p id="error" role="alert"></p>
+<div class="studio-actions"><div class="locked"><svg aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> Studio key required</div>
+<button type="button" id="textOnly">Write with GPT only</button>
+<button class="primary"><svg aria-hidden="true"><use href="#spark"/></svg><span>Create campaign + video</span></button>
+<small>Anyone with a generated video link can watch.</small></div>
+</form>
+<div id="activity" hidden>
+<div class="row"><strong id="stage" role="status"></strong><button id="cancel">Cancel</button></div>
+<progress id="steps" max="8" value="0" aria-label="Video workflow"></progress>
+<small id="detail"></small>
+<button id="retry" hidden>Retry R2 upload</button>
+<button id="openClip" hidden>Watch video ↗</button>
+</div></section>
+<section id="result">
+<div class="poster">
+<img id="cover" src="meadow.webp" alt="AI illustration of Milo playing in a meadow">
+<div class="row"><span class="badge" id="tag">Example campaign</span><button id="expand" aria-label="Expand campaign"><svg><use href="#expand"/></svg></button></div>
+<button id="play" hidden aria-label="Play AI-generated video"><svg viewBox="0 0 24 24"><path d="M6 4L20 12 6 20Z" fill="currentColor"/></svg>Play video</button>
+<div class="bottom"><div class="name"><svg><use href="#heart"/></svg> <span id="category">Shelter care</span></div>
+<h2 id="headline"></h2><p id="story"></p></div>
+</div>
+<div id="tools"><button id="view">View campaign</button><button id="video"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="13" height="14" rx="3"/><path d="m15 10 7-4v12l-7-4Z"/></svg>Video prompt</button></div>
+<button class="action" id="publish" hidden>Set budget & publish →</button><small id="credit">AI-generated example image · Fictional campaign</small>
+</section>
+</main>
+<dialog aria-label="Campaign studio"><button id="close" aria-label="Close">×</button><div id="body"></div></dialog>
+<script type="module" src="app.js?v=16"></script></html>
